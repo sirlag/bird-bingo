@@ -9,66 +9,60 @@
 
     body {
       font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #0e2010;
+      background: #eef3ec;
       min-height: 100vh;
-      color: #fff;
+      color: #1a2a1a;
       padding-bottom: 2.5rem;
     }
 
     header {
-      background: linear-gradient(160deg, #1b5e1b 0%, #0d3c0d 100%);
-      padding: 1.25rem 1rem 1rem;
+      background: #3a7a3a;
+      padding: 1.1rem 1rem 0.9rem;
       text-align: center;
-      box-shadow: 0 3px 14px rgba(0,0,0,0.45);
     }
 
     h1 {
       font-size: clamp(1.9rem, 6.5vw, 3rem);
       font-weight: 900;
-      color: #a8e06a;
+      color: #fff;
       letter-spacing: 4px;
-      text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
     }
 
     header p {
-      color: #8fba8f;
-      margin-top: 0.3rem;
+      color: rgba(255,255,255,0.75);
+      margin-top: 0.25rem;
       font-size: 0.9rem;
-      letter-spacing: 0.5px;
     }
 
     .controls {
       text-align: center;
-      padding: 1rem 1rem 0.5rem;
+      padding: 0.9rem 1rem 0.5rem;
     }
 
     .btn {
-      background: linear-gradient(135deg, #3a9c3a, #297829);
+      background: #3a7a3a;
       color: #fff;
       border: none;
-      padding: 0.65rem 2rem;
+      padding: 0.7rem 2rem;
       border-radius: 30px;
       cursor: pointer;
       font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.5px;
-      box-shadow: 0 3px 9px rgba(0,0,0,0.35);
-      transition: background 0.18s, transform 0.12s, box-shadow 0.18s;
+      touch-action: manipulation;
+      transition: background 0.15s, transform 0.1s;
     }
 
-    .btn:hover {
-      background: linear-gradient(135deg, #4aad4a, #388838);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    @media (hover: hover) {
+      .btn:hover { background: #2e6a2e; transform: translateY(-1px); }
     }
 
-    .btn:active { transform: translateY(0); }
+    .btn:active { background: #2e6a2e; transform: translateY(0); }
 
     /* ── Card layout ── */
     .card-wrap {
       max-width: 670px;
       margin: 0 auto;
-      padding: 0 0.6rem;
+      padding: 0 0.5rem;
     }
 
     .bingo-letters {
@@ -82,8 +76,7 @@
       text-align: center;
       font-size: clamp(1.3rem, 4.5vw, 2.1rem);
       font-weight: 900;
-      color: #a8e06a;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+      color: #3a7a3a;
       padding: 0.15rem 0;
     }
 
@@ -97,21 +90,22 @@
     .cell {
       position: relative;
       aspect-ratio: 1;
-      border-radius: 7px;
+      border-radius: 6px;
       overflow: hidden;
       cursor: pointer;
-      border: 2px solid #2a4a2a;
-      background: #1c381c;
-      transition: transform 0.14s, border-color 0.18s, box-shadow 0.18s;
+      border: 2px solid #b8ccb6;
+      background: #dce8da;
+      transition: border-color 0.15s;
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
       user-select: none;
     }
 
-    .cell:not(.free-space):hover {
-      transform: scale(1.05);
-      border-color: #a8e06a;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.55);
-      z-index: 2;
+    @media (hover: hover) {
+      .cell:not(.free-space):hover {
+        border-color: #3a7a3a;
+        z-index: 2;
+      }
     }
 
     .cell img {
@@ -125,7 +119,7 @@
     .placeholder {
       width: 100%;
       height: 100%;
-      background: linear-gradient(135deg, #1c4425, #265c34);
+      background: #cddecb;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -138,10 +132,10 @@
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 16px 4px 4px;
-      background: linear-gradient(transparent, rgba(0,0,0,0.82));
+      padding: 14px 3px 4px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.78));
       color: #fff;
-      font-size: clamp(7px, 1.55vw, 10px);
+      font-size: clamp(7px, 1.6vw, 10.5px);
       font-weight: 700;
       text-align: center;
       text-transform: uppercase;
@@ -152,13 +146,12 @@
 
     /* ── Marked state ── */
     .cell.marked {
-      border-color: #ffd700;
-      box-shadow: 0 0 10px rgba(255,215,0,0.35);
+      border-color: #c8960a;
     }
 
-    .cell.marked img,
-    .cell.marked .placeholder {
-      filter: brightness(0.4);
+    .cell.marked:not(.free-space) img,
+    .cell.marked:not(.free-space) .placeholder {
+      filter: brightness(0.42);
     }
 
     .check-overlay {
@@ -171,30 +164,41 @@
       z-index: 3;
     }
 
-    .cell.marked .check-overlay,
-    .cell.free-space .check-overlay {
+    .cell.marked .check-overlay {
       display: flex;
     }
 
     .check-overlay svg {
       width: 52%;
       height: 52%;
-      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.75));
+      filter: drop-shadow(0 2px 5px rgba(0,0,0,0.6));
+    }
+
+    .free-badge {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background: rgba(190,140,5,0.92);
+      color: #fff;
+      font-size: clamp(7px, 1.5vw, 9px);
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 3px;
+      z-index: 4;
+      pointer-events: none;
+      letter-spacing: 0.2px;
     }
 
     /* ── Free space ── */
     .cell.free-space {
       cursor: default;
-      border-color: #ffd700;
-      box-shadow: 0 0 12px rgba(255,215,0,0.28);
-    }
-
-    .cell.free-space:hover {
-      transform: none;
+      border: 3px solid #c8960a;
+      box-shadow: 0 0 0 2px #ffd70066;
     }
 
     .cell.free-space .label {
-      color: #ffd700;
+      color: #ffe680;
+      font-size: clamp(8px, 1.7vw, 11px);
     }
 
     /* ── Bingo overlay ── */
@@ -217,19 +221,39 @@
       font-weight: 900;
       color: #ffd700;
       letter-spacing: 10px;
-      text-shadow: 0 0 50px rgba(255,215,0,0.65), 4px 4px 0 #7a5a00;
+      text-shadow: 0 0 50px rgba(255,215,0,0.6), 4px 4px 0 #7a5a00;
       animation: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
     }
 
     .bingo-sub {
       color: #ddd;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       margin-bottom: 1.5rem;
     }
 
     @keyframes pop {
       from { transform: scale(0.4); opacity: 0; }
       to   { transform: scale(1);   opacity: 1; }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 0 1rem;
+      color: #5a7a5a;
+      font-size: 0.8rem;
+      line-height: 1.7;
+    }
+
+    footer p:first-child {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #3a7a3a;
+      margin-bottom: 0.25rem;
+    }
+
+    footer a {
+      color: #3a7a3a;
     }
   </style>
 </head>
@@ -251,9 +275,14 @@
   <div class="bingo-grid" id="bingoGrid"></div>
 </div>
 
+<footer>
+  <p>Happy 28th Birthday Kim! 🎂</p>
+  <p>Bird photos via <a href="https://en.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> contributors, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>
+</footer>
+
 <div class="bingo-overlay" id="bingoOverlay">
   <div class="bingo-word">BINGO!</div>
-  <div class="bingo-sub">🎉 You spotted the birds! 🎉</div>
+  <div class="bingo-sub">Happy 🐦thday</div>
   <button class="btn" id="keepPlaying">Keep Playing</button>
 </div>
 
@@ -273,7 +302,6 @@ const BIRDS = [
   { name: "Willet",                   wiki: "Willet" },
   { name: "Laughing Gull",            wiki: "Laughing gull" },
   { name: "Ring-billed Gull",         wiki: "Ring-billed gull" },
-  { name: "Herring Gull",             wiki: "Herring gull" },
   { name: "Great Black-backed Gull",  wiki: "Great black-backed gull" },
   { name: "Common Tern",              wiki: "Common tern" },
   { name: "Forster's Tern",           wiki: "Forster's tern" },
@@ -383,11 +411,6 @@ const CHECK_SVG = `<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
         stroke-linecap="round" stroke-linejoin="round" fill="none"/>
 </svg>`;
 
-const STAR_SVG = `<svg viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="26" cy="26" r="25" fill="rgba(0,0,0,0.3)"/>
-  <text x="26" y="35" text-anchor="middle" font-size="26" fill="#FFD700">★</text>
-</svg>`;
-
 // ── Rendering ──────────────────────────────────────────────────────────────
 function buildCell(bird, i) {
   const cell = document.createElement('div');
@@ -408,15 +431,21 @@ function buildCell(bird, i) {
 
   const label = document.createElement('div');
   label.className = 'label';
-  label.textContent = bird.free ? '★ FREE SPACE ★' : bird.name;
+  label.textContent = bird.free ? 'Rock Pigeon ♥' : bird.name;
   cell.appendChild(label);
 
-  const ov = document.createElement('div');
-  ov.className = 'check-overlay';
-  ov.innerHTML = bird.free ? STAR_SVG : CHECK_SVG;
-  cell.appendChild(ov);
-
-  if (!bird.free) cell.addEventListener('click', () => toggle(i));
+  if (bird.free) {
+    const badge = document.createElement('span');
+    badge.className = 'free-badge';
+    badge.textContent = 'FREE ♥';
+    cell.appendChild(badge);
+  } else {
+    const ov = document.createElement('div');
+    ov.className = 'check-overlay';
+    ov.innerHTML = CHECK_SVG;
+    cell.appendChild(ov);
+    cell.addEventListener('click', () => toggle(i));
+  }
   return cell;
 }
 
@@ -440,7 +469,6 @@ function hasBingo() {
 
 function toggle(i) {
   marked[i] = !marked[i];
-  if (!marked[i]) { bingoShown = false; }
   saveCard();
 
   const cell = document.querySelector(`#bingoGrid .cell:nth-child(${i + 1})`);
